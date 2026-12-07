@@ -1,4 +1,4 @@
-```yaml
+
 version: 0.2
 
 phases:
@@ -13,9 +13,7 @@ phases:
 
   build:
     commands:
-      # Fix Windows line endings
       - sed -i 's/\r$//' scripts/*.sh systemd/*.service appspec.yml
-      # Make deployment scripts executable
       - chmod +x scripts/*.sh
 
 artifacts:
@@ -27,4 +25,3 @@ artifacts:
     - systemd/**/*
   exclude-paths:
     - '**/__pycache__/**/*'
-```
