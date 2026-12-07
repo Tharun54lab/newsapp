@@ -20,8 +20,10 @@ artifacts:
   files:
     - appspec.yml
     - requirements.txt
+    - requirements-dev.txt
     - app/**/*
     - scripts/**/*
     - systemd/**/*
+    - tests/**/*
   exclude-paths:
     - '**/__pycache__/**/*'
