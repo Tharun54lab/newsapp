@@ -1,0 +1,30 @@
+```yaml
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - python3 --version
+      - python3 -m pip install -r requirements-dev.txt
+
+  pre_build:
+    commands:
+      - python3 -m pytest -q
+
+  build:
+    commands:
+      # Fix Windows line endings
+      - sed -i 's/\r$//' scripts/*.sh systemd/*.service appspec.yml
+      # Make deployment scripts executable
+      - chmod +x scripts/*.sh
+
+artifacts:
+  files:
+    - appspec.yml
+    - requirements.txt
+    - app/**/*
+    - scripts/**/*
+    - systemd/**/*
+  exclude-paths:
+    - '**/__pycache__/**/*'
+```
