@@ -1,4 +1,3 @@
-```bash
 #!/bin/bash
 set -euo pipefail
 
@@ -22,4 +21,3 @@ systemctl enable newsapp
 chown -R newsapp:newsapp /opt/newsapp
 
 echo "Application installation completed successfully"
-```
